@@ -1,0 +1,15 @@
+name: Image push to repository
+
+on: 
+  push
+
+jobs: 
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and Push the Image
+        run: |
+         docker login -u shifatbd --password ${{ secrets.GH_PAT }} ghcr.io
+         docker build . --tag ghcr.io/shifatbd/hello-world-ghcr:latest .
+         docker push ghcr.io/shifatbd/hello-world-ghcr:latest
